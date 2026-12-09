@@ -10,6 +10,7 @@ import TeamDetailsPage from './pages/TeamDetailsPage';
 import PlayersPage from './pages/PlayersPage';
 import PlayerDetailsPage from './pages/PlayerDetailsPage';
 import MatchDetailsPage from './pages/MatchDetailsPage';
+import IntroSplash from './components/common/IntroSplash';
 
 // Scroll to top helper on route change
 function ScrollToTop() {
@@ -40,6 +41,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      {/* Stadium floodlights intro: once per browser session, Home only */}
+      <IntroSplash />
       <div className="flex min-h-screen flex-col bg-pl-dark text-slate-100 selection:bg-pl-pink selection:text-pl-dark bg-premier-geometric">
         
         {/* Navigation */}
