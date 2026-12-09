@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "sync:fixtures": "node scripts/sync_fixtures.js",
     "backfill:goals": "node scripts/backfill_goal_events.js"
@@ -18,5 +19,8 @@
     "express": "^5.2.1",
     "mongoose": "^9.9.5",
     "node-cron": "^4.6.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

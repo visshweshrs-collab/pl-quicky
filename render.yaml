@@ -1,0 +1,25 @@
+# Render blueprint for the PL QUICKY backend (Express + MongoDB Atlas).
+# In Render: New -> Blueprint -> pick this repo. Render reads this file and
+# asks only for the secret values marked `sync: false`.
+services:
+  - type: web
+    name: pl-quicky-backend
+    runtime: node
+    plan: free
+    rootDir: pl-quicky-backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # MongoDB Atlas connection string (mongodb+srv://USER:PASSWORD@cluster/...)
+      - key: MONGO_URI
+        sync: false
+      # FootballData.io API key
+      - key: FOOTBALLDATA_API_KEY
+        sync: false
+      # Protects the admin/import endpoints on the public URL (auto-generated)
+      - key: ADMIN_KEY
+        generateValue: true

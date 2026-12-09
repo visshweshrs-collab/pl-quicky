@@ -37,6 +37,53 @@ const PORT = process.env.PORT || 5000;
 app.use(express.json());
 app.use(cors());
 
+// ==========================================
+// ADMIN / DATA-IMPORT ENDPOINT PROTECTION
+// ==========================================
+// These endpoints import or re-sync data and spend FootballData API quota.
+// The website never calls them. When ADMIN_KEY is set (e.g. on a public
+// host), they require the key via the `x-admin-key` header or `?key=`.
+// With no ADMIN_KEY set (local development) nothing changes.
+// The built-in hourly sync and live monitor run in-process and are unaffected.
+
+const crypto = require("crypto");
+
+const ADMIN_ONLY_PATHS = new Set([
+  "/api/teams/import-season",
+  "/api/teams/import-profiles",
+  "/api/teams/update-stadiums",
+  "/api/football/season",
+  "/api/fixtures",
+  "/api/fixtures/import-season",
+  "/api/fixtures/backfill-goals",
+  "/api/standings/sync"
+]);
+
+const isAdminOnlyPath = (path) => {
+  const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  return ADMIN_ONLY_PATHS.has(clean) || clean.startsWith("/api/fixtures/test-");
+};
+
+const keyMatches = (provided, expected) => {
+  const a = Buffer.from(String(provided || ""));
+  const b = Buffer.from(String(expected));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
+
+app.use((req, res, next) => {
+  const adminKey = process.env.ADMIN_KEY;
+  if (!adminKey || !isAdminOnlyPath(req.path)) return next();
+
+  const provided = req.get("x-admin-key") || req.query.key;
+  if (keyMatches(provided, adminKey)) return next();
+
+  return res.status(401).json({
+    success: false,
+    message: "This endpoint requires an admin key."
+  });
+});
+
+
 
 // ==========================================
 // HELPER - FORMAT DATE/TIME IN IST
