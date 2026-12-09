@@ -215,10 +215,10 @@ const StandingsPage = () => {
         </div>
 
         {/* SUMMARY CARDS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="pl-stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
 
           {/* LEADER */}
-          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5">
+          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-pl-pink/40 hover:shadow-glow-subtle">
 
             <p className="text-xs font-semibold text-pl-lavender uppercase tracking-wide">
               Current Leader
@@ -267,7 +267,7 @@ const StandingsPage = () => {
           </div>
 
           {/* TOTAL GOALS */}
-          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5">
+          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-pl-pink/40 hover:shadow-glow-subtle">
 
             <p className="text-xs font-semibold text-pl-lavender uppercase tracking-wide">
               Total Goals
@@ -284,7 +284,7 @@ const StandingsPage = () => {
           </div>
 
           {/* AVERAGE GOALS */}
-          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5">
+          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-pl-pink/40 hover:shadow-glow-subtle">
 
             <p className="text-xs font-semibold text-pl-lavender uppercase tracking-wide">
               Avg. Goals / Game
@@ -301,7 +301,7 @@ const StandingsPage = () => {
           </div>
 
           {/* SAFETY LINE */}
-          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5">
+          <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-pl-pink/40 hover:shadow-glow-subtle">
 
             <p className="text-xs font-semibold text-pl-lavender uppercase tracking-wide">
               Safety Line
@@ -328,7 +328,7 @@ const StandingsPage = () => {
         </div>
 
         {/* BEST GD */}
-        <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5 mb-8">
+        <div className="bg-pl-card rounded-2xl border border-pl-border shadow-sm p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-pl-pink/40 hover:shadow-glow-subtle mb-8">
 
           <div className="flex items-center justify-between">
 

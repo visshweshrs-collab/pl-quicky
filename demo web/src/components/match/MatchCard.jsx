@@ -130,11 +130,20 @@ export default function MatchCard({ match }) {
                   : 'bg-pl-pink/10 text-pl-pink'
             }`}
           >
-            {isCompleted
-              ? 'Full Time'
-              : isLive
-                ? 'Live'
-                : 'Upcoming'}
+            {isCompleted ? (
+              'Full Time'
+            ) : isLive ? (
+              <span className="inline-flex items-center gap-1.5">
+                {/* Pulsing live dot (ring is off for reduced-motion users) */}
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-pl-magenta opacity-75 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pl-magenta" />
+                </span>
+                Live
+              </span>
+            ) : (
+              'Upcoming'
+            )}
           </span>
 
         </div>
@@ -199,7 +208,7 @@ export default function MatchCard({ match }) {
             </div>
 
             {isLive && (
-              <span className="mt-1 text-[10px] font-bold uppercase text-pl-magenta">
+              <span className="mt-1 text-[10px] font-bold uppercase text-pl-magenta motion-safe:animate-pulse">
                 Live
               </span>
             )}

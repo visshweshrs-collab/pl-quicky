@@ -809,8 +809,8 @@ export default function FixturesPage() {
             }
             className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
               activeTab === 'UPCOMING'
-                ? 'bg-pl-purple text-white border border-pl-pink'
-                : 'text-pl-muted hover:text-white'
+                ? 'bg-pl-purple text-white border border-pl-pink shadow-glow-subtle'
+                : 'border border-transparent text-pl-muted hover:text-white'
             }`}
           >
             <Clock className="h-4 w-4" />
@@ -825,8 +825,8 @@ export default function FixturesPage() {
             }
             className={`flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
               activeTab === 'COMPLETED'
-                ? 'bg-pl-purple text-white border border-pl-pink'
-                : 'text-pl-muted hover:text-white'
+                ? 'bg-pl-purple text-white border border-pl-pink shadow-glow-subtle'
+                : 'border border-transparent text-pl-muted hover:text-white'
             }`}
           >
             <CheckCircle className="h-4 w-4" />
@@ -992,7 +992,10 @@ export default function FixturesPage() {
           description="Try changing your search or filters."
         />
       ) : (
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div
+          key={activeTab}
+          className="pl-stagger grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3"
+        >
 
           {filteredMatches.map(
             (match, index) => (

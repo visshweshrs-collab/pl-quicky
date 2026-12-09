@@ -534,21 +534,26 @@ const StandingsTable = ({
             </thead>
 
 
-            <tbody className="divide-y divide-pl-border">
+            {/* key={activeTab}: rows replay their entrance when switching Overall / Home / Away */}
+            <tbody
+              key={activeTab}
+              className="pl-stagger-rows divide-y divide-pl-border"
+            >
 
-              {displayData.map((row) => (
+              {displayData.map((row, index) => (
 
                 <tr
                   key={
                     row.teamId ||
                     row.teamName
                   }
-                  className="hover:bg-pl-navy/60 transition-colors"
+                  style={{ "--row": index }}
+                  className="group hover:bg-pl-navy/60 transition-colors"
                 >
 
-                  {/* POSITION */}
+                  {/* POSITION (cyan accent slides in on the row edge when hovered) */}
 
-                  <td className="px-4 py-4">
+                  <td className="px-4 py-4 transition-shadow duration-300 group-hover:shadow-[inset_3px_0_0_0_#00A8E8]">
 
                     <span
                       className={`font-bold text-sm ${getPositionClass(
