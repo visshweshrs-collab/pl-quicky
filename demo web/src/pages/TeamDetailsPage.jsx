@@ -405,7 +405,7 @@ export default function TeamDetailsPage({
                   <img
                     src={team.logo}
                     alt={team.name}
-                    className="h-full w-full object-contain"
+                    className="pl-crest-float pl-crest-glow h-full w-full object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';
                     }}

@@ -160,7 +160,7 @@ export default function MatchCard({ match }) {
               <img
                 src={homeLogo}
                 alt={homeTeam?.name || 'Home Team'}
-                className="mb-3 h-12 w-12 object-contain"
+                className="pl-crest-pop pl-crest-glow pl-crest-home mb-3 h-12 w-12 object-contain"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                 }}
@@ -222,7 +222,7 @@ export default function MatchCard({ match }) {
               <img
                 src={awayLogo}
                 alt={awayTeam?.name || 'Away Team'}
-                className="mb-3 h-12 w-12 object-contain"
+                className="pl-crest-pop pl-crest-glow pl-crest-away mb-3 h-12 w-12 object-contain"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                 }}

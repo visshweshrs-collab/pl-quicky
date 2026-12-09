@@ -900,7 +900,7 @@ export default function HomePage({
                           <img
                             src={homeTeam.logo}
                             alt={homeTeam.name}
-                            className="h-full w-full object-contain"
+                            className="pl-crest-float pl-crest-glow h-full w-full object-contain"
                             onError={(e) => {
                               e.currentTarget.style.display =
                                 "none";
@@ -961,7 +961,7 @@ export default function HomePage({
                           <img
                             src={awayTeam.logo}
                             alt={awayTeam.name}
-                            className="h-full w-full object-contain"
+                            className="pl-crest-float-alt pl-crest-glow h-full w-full object-contain"
                             onError={(e) => {
                               e.currentTarget.style.display =
                                 "none";
@@ -1322,7 +1322,7 @@ export default function HomePage({
                       <img
                         src={favTeam.logo}
                         alt={favTeam.name}
-                        className="h-full w-full object-contain"
+                        className="pl-crest-float pl-crest-glow h-full w-full object-contain"
                       />
 
                     ) : (

@@ -231,7 +231,7 @@ const StandingsPage = () => {
                   <img
                     src={leader.logo}
                     alt={leader.teamName}
-                    className="w-10 h-10 object-contain"
+                    className="pl-crest-pop pl-crest-glow w-10 h-10 object-contain"
                     onError={(e) => {
                       e.currentTarget.style.display =
                         "none";

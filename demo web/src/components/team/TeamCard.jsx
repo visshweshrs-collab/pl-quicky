@@ -38,11 +38,11 @@ export default function TeamCard({ team }) {
 
       {/* Center: Crest, Name, Stadium */}
       <div className="my-6 flex flex-col items-center text-center">
-        <div className="relative mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-pl-navy/90 p-3 shadow-inner border border-pl-border/80 group-hover:scale-110 transition-transform duration-300">
+        <div className="relative mb-4 flex h-20 w-20 [perspective:600px] items-center justify-center rounded-2xl bg-pl-navy/90 p-3 shadow-inner border border-pl-border/80 group-hover:scale-110 transition-transform duration-300">
           <img
             src={team.logo}
             alt={team.name}
-            className="h-full w-full object-contain filter drop-shadow"
+            className="pl-crest-pop pl-crest-flip pl-crest-glow h-full w-full object-contain filter drop-shadow"
           />
         </div>
         <h3 className="font-display text-lg font-bold text-white group-hover:text-pl-pink transition-colors">

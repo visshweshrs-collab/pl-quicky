@@ -375,7 +375,7 @@ export default function MatchDetailsPage() {
                 <img
                   src={homeTeam.logo}
                   alt={homeTeam.name}
-                  className="h-full w-full object-contain filter drop-shadow-md"
+                  className="pl-crest-float pl-crest-glow h-full w-full object-contain filter drop-shadow-md"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
@@ -473,7 +473,7 @@ export default function MatchDetailsPage() {
                 <img
                   src={awayTeam.logo}
                   alt={awayTeam.name}
-                  className="h-full w-full object-contain filter drop-shadow-md"
+                  className="pl-crest-float-alt pl-crest-glow h-full w-full object-contain filter drop-shadow-md"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
